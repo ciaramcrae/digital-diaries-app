@@ -12,10 +12,27 @@ components:
     name: date_picker_1
     properties: {}
     type: DatePicker
+  - layout_properties: {grid_position: 'FWIIRY,CLWJSY'}
+    name: status_dropdown
+    properties:
+      include_placeholder: true
+      items: [To Do, In Progress, Done]
+      placeholder: To Do
+    type: DropDown
   - layout_properties: {grid_position: 'APGIBQ,MFHCBV'}
     name: notes_area
     properties: {text: Notes...}
     type: TextArea
+  - layout_properties: {grid_position: 'HLTWWP,UKQHOV'}
+    name: add_button
+    properties: {text: Add Assignment}
+    type: Button
+  - data_bindings:
+    - {code: 'self.item['''']', property: visible, writeback: false}
+    layout_properties: {grid_position: 'NGXBEK,PXPNSI'}
+    name: repeating_panel_1
+    properties: {item_template: Form1.ItemTemplate1}
+    type: RepeatingPanel
   layout_properties: {slot: default}
   name: content_panel
   properties: {col_widths: '{}'}

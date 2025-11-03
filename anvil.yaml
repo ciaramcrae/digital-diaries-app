@@ -1,4 +1,25 @@
 allow_embedding: false
+db_schema:
+  assignments:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: title
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      name: subject
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      name: notes
+      type: string
+    - admin_ui: {order: 3, width: 200}
+      name: status
+      type: string
+    - admin_ui: {order: 4, width: 200}
+      name: due_date
+      type: date
+    server: full
+    title: assignments
 dependencies: []
 name: M3 App 2
 package_name: M3_App_2
