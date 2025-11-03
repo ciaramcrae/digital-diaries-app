@@ -1,5 +1,21 @@
 components:
-- components: []
+- components:
+  - layout_properties: {grid_position: 'RVJDES,TVMQJI'}
+    name: assignment_title_box
+    properties: {text: Assignment Title}
+    type: TextBox
+  - layout_properties: {grid_position: 'CXGOCG,UMGQZK'}
+    name: subject_box
+    properties: {text: Subject}
+    type: TextBox
+  - layout_properties: {grid_position: 'KNCXFM,PGTOCD'}
+    name: date_picker_1
+    properties: {}
+    type: DatePicker
+  - layout_properties: {grid_position: 'APGIBQ,MFHCBV'}
+    name: notes_area
+    properties: {text: Notes...}
+    type: TextArea
   layout_properties: {slot: default}
   name: content_panel
   properties: {col_widths: '{}'}
