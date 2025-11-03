@@ -3,33 +3,43 @@ from anvil import *
 import anvil.server
 import datetime
 
+
 class ItemTemplate1(ItemTemplate1Template):
   def __init__(self, **properties):
     self.init_components(**properties)
     self.display_assignment()
 
   def display_assignment(self):
-    """Display each assignment row"""
+    """Display each assignment with colours and due info"""
     row = self.item
     if not row:
       return
 
-    # Get fields safely
     title = getattr(row, 'title', '(no title)')
     subject = getattr(row, 'subject', '(no subject)')
-    notes = getattr(row, 'notes', '(no notes)')
+    notes = getattr(row, 'notes', '')
     status = getattr(row, 'status', 'To Do')
     due_date = getattr(row, 'due_date', None)
 
-    # Show text in labels
+    # Display text
     self.title_label.text = f"Title: {title}"
     self.subject_label.text = f"Subject: {subject}"
     self.notes_label.text = f"Notes: {notes}"
     self.status_label.text = f"Status: {status}"
 
-    # Format due date and colour-code
+    # Colour-code status
+    if status == "Done":
+      self.status_label.foreground = "green"
+    elif status == "In Progress":
+      self.status_label.foreground = "orange"
+    else:
+      self.status_label.foreground = "grey"
+
+    # Colour-code due date
     if isinstance(due_date, datetime.date):
-      days_left = (due_date - datetime.date.today()).days
+      today = datetime.date.today()
+      days_left = (due_date - today).days
+
       if days_left < 0:
         self.due_label.foreground = "red"
         self.due_label.text = f"Overdue ({abs(days_left)} days ago)"
@@ -42,21 +52,12 @@ class ItemTemplate1(ItemTemplate1Template):
     else:
       self.due_label.text = "No due date"
 
-    # Colour-code the status
-    if status == "Done":
-      self.status_label.foreground = "green"
-    elif status == "In Progress":
-      self.status_label.foreground = "orange"
-    else:
-      self.status_label.foreground = "grey"
-
   def delete_button_click(self, **event_args):
-    """Delete this assignment"""
-    if confirm("Are you sure you want to delete this assignment?"):
+    """Delete an assignment"""
+    if confirm("Delete this assignment?"):
       try:
         anvil.server.call('delete_assignment', self.item.get_id())
         get_open_form().refresh_assignments()
       except Exception as e:
         alert(f"Error deleting assignment: {e}")
-
 
