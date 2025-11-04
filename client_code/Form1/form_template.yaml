@@ -10,7 +10,7 @@ components:
     type: TextBox
   - layout_properties: {grid_position: 'KNCXFM,PGTOCD'}
     name: due_date_picker
-    properties: {}
+    properties: {format: DD/MM/YYYY}
     type: DatePicker
   - layout_properties: {grid_position: 'FWIIRY,CLWJSY'}
     name: status_dropdown
