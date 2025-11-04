@@ -1,9 +1,10 @@
 import anvil.server
-from anvil.tables import app_tables, order_by
+from anvil.tables import app_tables
 
 
 @anvil.server.callable
 def add_assignment(title, subject, due_date, notes, status):
+  """Add a new assignment"""
   app_tables.assignments.add_row(
     title=title,
     subject=subject,
@@ -11,23 +12,22 @@ def add_assignment(title, subject, due_date, notes, status):
     notes=notes,
     status=status
   )
-  return True
+  print("Assignment added successfully!")
 
 
 @anvil.server.callable
 def get_assignments():
-  """Return all assignments sorted by due date"""
-  return app_tables.assignments.search(order_by("due_date"))
+  """Return all assignments"""
+  rows = app_tables.assignments.search()
+  return list(rows)
 
 
 @anvil.server.callable
-def delete_assignment(row_id):
-  row = app_tables.assignments.get_by_id(row_id)
-  if row:
-    row.delete()
-    return True
-  else:
-    raise Exception("Assignment not found")
+def delete_assignment(row):
+  """Delete an assignment row"""
+  row.delete()
+
+
 
 
 

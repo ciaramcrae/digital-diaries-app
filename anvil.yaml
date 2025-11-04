@@ -21,8 +21,9 @@ db_schema:
     server: full
     title: assignments
 dependencies: []
-name: M3 App 2
-package_name: M3_App_2
+metadata: {title: DIGITAL DIARIES}
+name: DIGITAL DIARIES 3
+package_name: DIGITAL_DIARIES_3
 renamed: true
 runtime_options:
   client_version: '3'

@@ -1,0 +1,23 @@
+components:
+- layout_properties: {grid_position: 'UVZXXF,RWMMSL'}
+  name: title_label
+  properties: {}
+  type: Label
+- layout_properties: {grid_position: 'QGTBXT,FBSEEH'}
+  name: subject_label
+  properties: {}
+  type: Label
+- layout_properties: {grid_position: 'ZRMUDK,OYCDXI'}
+  name: due_label
+  properties: {}
+  type: Label
+- layout_properties: {grid_position: 'RQTPJU,YJMLOD'}
+  name: notes_label
+  properties: {}
+  type: Label
+- layout_properties: {grid_position: 'YHINFU,PMDLER'}
+  name: status_label
+  properties: {}
+  type: Label
+container: {type: ColumnPanel}
+is_package: true

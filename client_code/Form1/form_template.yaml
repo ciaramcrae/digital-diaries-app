@@ -2,14 +2,14 @@ components:
 - components:
   - layout_properties: {grid_position: 'RVJDES,TVMQJI'}
     name: assignment_title_box
-    properties: {text: Assignment Title}
+    properties: {placeholder: Assignment Title, text: ''}
     type: TextBox
   - layout_properties: {grid_position: 'CXGOCG,UMGQZK'}
     name: subject_box
-    properties: {text: Subject}
+    properties: {placeholder: Subject, text: ''}
     type: TextBox
   - layout_properties: {grid_position: 'KNCXFM,PGTOCD'}
-    name: date_picker_1
+    name: due_date_picker
     properties: {}
     type: DatePicker
   - layout_properties: {grid_position: 'FWIIRY,CLWJSY'}
@@ -17,22 +17,20 @@ components:
     properties:
       include_placeholder: true
       items: [To Do, In Progress, Done]
-      placeholder: To Do
+      placeholder: ''
     type: DropDown
   - layout_properties: {grid_position: 'APGIBQ,MFHCBV'}
     name: notes_area
-    properties: {text: Notes...}
+    properties: {placeholder: Notes..., text: ''}
     type: TextArea
   - event_bindings: {click: add_button_click}
     layout_properties: {grid_position: 'HLTWWP,UKQHOV'}
     name: add_button
     properties: {text: Add Assignment}
     type: Button
-  - data_bindings:
-    - {code: 'self.item['''']', property: visible, writeback: false}
-    layout_properties: {grid_position: 'NGXBEK,PXPNSI'}
+  - layout_properties: {grid_position: 'RPCLIC,HNGJOM'}
     name: repeating_panel_1
-    properties: {item_template: Form1.ItemTemplate1}
+    properties: {item_template: Form1.AssignmentRow}
     type: RepeatingPanel
   layout_properties: {slot: default}
   name: content_panel
