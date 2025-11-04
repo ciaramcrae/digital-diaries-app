@@ -10,50 +10,29 @@ class ItemTemplate1(ItemTemplate1Template):
     self.display_assignment()
 
   def display_assignment(self):
-    """Display each assignment with colours and due info"""
+    """Display each assignment"""
     row = self.item
     if not row:
       return
 
-    title = getattr(row, 'title', '(no title)')
-    subject = getattr(row, 'subject', '(no subject)')
-    notes = getattr(row, 'notes', '')
-    status = getattr(row, 'status', 'To Do')
-    due_date = getattr(row, 'due_date', None)
+    self.title_label.text = f"Title: {row['title']}"
+    self.subject_label.text = f"Subject: {row['subject']}"
+    self.notes_label.text = f"Notes: {row['notes']}"
+    self.status_label.text = f"Status: {row['status']}"
 
-    # Display text
-    self.title_label.text = f"Title: {title}"
-    self.subject_label.text = f"Subject: {subject}"
-    self.notes_label.text = f"Notes: {notes}"
-    self.status_label.text = f"Status: {status}"
-
-    # Colour-code status
-    if status == "Done":
-      self.status_label.foreground = "green"
-    elif status == "In Progress":
-      self.status_label.foreground = "orange"
-    else:
-      self.status_label.foreground = "grey"
-
-    # Colour-code due date
+    # Handle due date formatting
+    due_date = row['due_date']
     if isinstance(due_date, datetime.date):
-      today = datetime.date.today()
-      days_left = (due_date - today).days
-
+      days_left = (due_date - datetime.date.today()).days
       if days_left < 0:
-        self.due_label.foreground = "red"
-        self.due_label.text = f"Overdue ({abs(days_left)} days ago)"
-      elif days_left == 0:
-        self.due_label.foreground = "orange"
-        self.due_label.text = "Due today"
+        self.due_label.text = f"Overdue by {abs(days_left)} days"
       else:
-        self.due_label.foreground = "green"
         self.due_label.text = f"Due in {days_left} days ({due_date})"
     else:
       self.due_label.text = "No due date"
 
   def delete_button_click(self, **event_args):
-    """Delete an assignment"""
+    """Delete assignment"""
     if confirm("Delete this assignment?"):
       try:
         anvil.server.call('delete_assignment', self.item.get_id())
