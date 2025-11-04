@@ -10,7 +10,7 @@ class AssignmentRow(AssignmentRowTemplate):
     self.update_display()
 
   def update_display(self):
-    """Update display for each assignment."""
+    """Display assignment data nicely."""
     item = self.item
     if not item:
       return
@@ -23,7 +23,7 @@ class AssignmentRow(AssignmentRowTemplate):
     due_date = item['due_date']
     if due_date:
       days_left = (due_date - datetime.date.today()).days
-      formatted_date = due_date.strftime('%d/%m/%Y')  # Australian format
+      formatted_date = due_date.strftime('%d/%m/%Y')  
 
       if days_left < 0:
         self.due_date_label.text = f"Overdue by {abs(days_left)} days ({formatted_date})"
@@ -41,14 +41,14 @@ class AssignmentRow(AssignmentRowTemplate):
     # Colour-coded status
     status = item['status']
     if status == "Done":
-      self.status_label.background = "#C8E6C9"  # green
+      self.status_label.background = "#C8E6C9"
     elif status == "In Progress":
-      self.status_label.background = "#FFF9C4"  # yellow
+      self.status_label.background = "#FFF9C4"
     elif status == "Not Started":
-      self.status_label.background = "#E0E0E0"  # grey
+      self.status_label.background = "#E0E0E0"
 
   def delete_button_click(self, **event_args):
-    """Delete assignment."""
+    """Delete assignment row."""
     if confirm(f"Delete '{self.item['title']}'?"):
       anvil.server.call('delete_assignment', self.item)
       get_open_form().refresh_assignments()

@@ -7,12 +7,12 @@ class Form1(Form1Template):
   def __init__(self, **properties):
     self.init_components(**properties)
 
-    # Placeholder text
+    # Placeholders
     self.assignment_title_box.placeholder = "Assignment Title"
     self.subject_box.placeholder = "Subject"
     self.notes_area.placeholder = "Notes..."
 
-    # Dropdown options
+    # Dropdown setup
     self.status_dropdown.items = ["Not Started", "In Progress", "Done"]
     self.status_dropdown.selected_value = "Not Started"
 
@@ -27,7 +27,7 @@ class Form1(Form1Template):
       alert(f"Error loading assignments: {e}")
 
   def add_button_click(self, **event_args):
-    """Triggered when 'Add Assignment' button clicked."""
+    """Triggered when Add Assignment button is clicked."""
     title = self.assignment_title_box.text
     subject = self.subject_box.text
     notes = self.notes_area.text
@@ -40,6 +40,10 @@ class Form1(Form1Template):
 
     anvil.server.call('add_assignment', title, subject, due_date, notes, status)
 
+    # Success message
+    Notification(f" Assignment '{title}' added successfully!", 
+                 style='success', timeout=2).show()
+
     # Clear fields
     self.assignment_title_box.text = ""
     self.subject_box.text = ""
@@ -47,6 +51,7 @@ class Form1(Form1Template):
     self.due_date_picker.date = None
     self.status_dropdown.selected_value = "Not Started"
 
+    # Reload table
     self.refresh_assignments()
 
 
